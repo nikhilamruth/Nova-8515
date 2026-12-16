@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nova8515-owner-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nova8515
+      POSTGRES_PASSWORD: change_me_strong_password
+      POSTGRES_DB: nova8515_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - nova8515_pgdata:/var/lib/postgresql/data
+
+volumes:
+  nova8515_pgdata:
